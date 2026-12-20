@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Premium Silver | Sana Özel Bir Mesaj</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, #252a33 0%, #0f1115 100%);
+            color: #f3f4f6;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: #181b21;
+            border: 1px solid #2e3440;
+            border-radius: 24px;
+            padding: 32px 22px 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #d1d5db;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #f9fafb;
+            margin-bottom: 4px;
+        }
+        .tagline {
+            font-size: 12px;
+            color: #9ca3af;
+            letter-spacing: 0.5px;
+            margin-bottom: 28px;
+        }
+
+        /* Zarf Alanı */
+        .envelope-area {
+            position: relative;
+            width: 100%;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .envelope {
+            position: relative;
+            width: 260px;
+            height: 165px;
+            background: linear-gradient(145deg, #d1d5db, #9ca3af);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        .envelope:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+        }
+        .envelope.holding {
+            transform: scale(0.97);
+            box-shadow: 0 10px 36px rgba(243, 244, 246, 0.18);
+            animation: subtleShake 0.24s infinite;
+        }
+        @keyframes subtleShake {
+            0%, 100% { transform: scale(0.97) rotate(0deg); }
+            25% { transform: scale(0.97) rotate(-0.5deg); }
+            75% { transform: scale(0.97) rotate(0.5deg); }
+        }
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 85px;
+            background: linear-gradient(180deg, #e5e7eb, #b8bfc9);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            pointer-events: none;
+        }
+        .seal-wrap {
+            position: relative;
+            z-index: 2;
+            width: 78px;
+            height: 78px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .seal-ring {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .seal {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #181b21;
+            border: 2px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #f3f4f6;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+        .envelope-hint {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #d1d5db;
+            min-height: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
+
+        /* Açılan Mesaj Kartı */
+        .message-card {
+            display: none;
+            width: 100%;
+            background: linear-gradient(160deg, #232832 0%, #1a1e26 100%);
+            border: 1px solid #4b5563;
+            border-radius: 16px;
+            padding: 24px 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            animation: reveal 0.6s ease forwards;
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .quote-icon {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: #9ca3af;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .message-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17.5px;
+            line-height: 1.62;
+            color: #f9fafb;
+            margin-bottom: 12px;
+        }
+        .message-sub {
+            font-size: 11px;
+            color: #9ca3af;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .retry-btn {
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: #d1d5db;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .retry-btn:hover {
+            border-color: #f3f4f6;
+            color: #f9fafb;
+        }
+
+        /* İsimli Kolye Talep Formu */
+        .custom-box {
+            display: none;
+            text-align: left;
+            background: #13161c;
+            border: 1px solid #2e3440;
+            border-radius: 16px;
+            padding: 16px 14px;
+            margin-bottom: 18px;
+            animation: reveal 0.45s ease forwards;
+        }
+        .custom-title {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            color: #f9fafb;
+            margin-bottom: 4px;
+        }
+        .custom-desc {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .field {
+            margin-bottom: 8px;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 10px 11px;
+            border-radius: 10px;
+            border: 1px solid #323846;
+            background: #1b1f27;
+            color: #f3f4f6;
+            font-size: 13px;
+            outline: none;
+        }
+        .field input:focus, .field select:focus {
+            border-color: #9ca3af;
+        }
+        .send-btn {
+            width: 100%;
+            padding: 12px 14px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #b8c0cc 100%);
+            color: #101216;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+        .form-note {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Alt Linkler */
+        .divider {
+            height: 1px;
+            background: #2e3440;
+            margin: 20px 0 18px;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+        .btn.trendyol {
+            background: #f27a1a;
+            color: #ffffff;
+        }
+        .btn.whatsapp {
+            background: #1f2937;
+            border: 1px solid #374151;
+            color: #6ee7b7;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">925 Ayar Gümüş</div>
+        <h1>Premium Silver</h1>
+        <p class="tagline">Seni Yansıtan Parıltı</p>
+
+        <div class="envelope-area">
+            <div id="envelopeBox">
+                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mührü açmak için 2,5 saniye basılı tut">
+                    <div class="seal-wrap">
+                        <svg class="seal-ring" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(24, 27, 33, 0.28)" stroke-width="3"></circle>
+                            <circle id="sealProgress" cx="40" cy="40" r="35" fill="none" stroke="#111317" stroke-width="3.5"
+                                    stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="219.91"></circle>
+                        </svg>
+                        <div class="seal">✦</div>
+                    </div>
+                </div>
+                <p class="envelope-hint" id="envelopeHint">Mührü kırmak için 2,5 saniye basılı tut</p>
+            </div>
+
+            <div class="message-card" id="messageCard">
+                <div class="quote-icon">“</div>
+                <p class="message-text" id="messageText"></p>
+                <div class="message-sub">Premium Silver</div>
+                <button class="retry-btn" onclick="newMessage()">Başka bir satır aç ↻</button>
+            </div>
+        </div>
+
+        <div class="custom-box" id="customBox">
+            <div class="custom-title">Bu İzi İsimli Kolyeye Taşı</div>
+            <p class="custom-desc">Kimin ne istediğini net bilmem için detayları bırak; hazır mesajla WhatsApp’a düşsün.</p>
+            <div class="grid-2">
+                <div class="field">
+                    <input id="buyerName" type="text" maxlength="30" placeholder="Adın / Soyadın">
+                </div>
+                <div class="field">
+                    <input id="necklaceName" type="text" maxlength="24" placeholder="Kolyedeki isim">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <select id="colorFinish">
+                        <option value="925 Gümüş">925 Gümüş</option>
+                        <option value="Altın Kaplama">Altın Kaplama</option>
+                        <option value="Rose Kaplama">Rose Kaplama</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <select id="chainLength">
+                        <option value="45 cm">45 cm Zincir</option>
+                        <option value="50 cm">50 cm Zincir</option>
+                        <option value="55 cm">55 cm Zincir</option>
+                        <option value="60 cm">60 cm Zincir</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <input id="motifNote" type="text" maxlength="60" placeholder="Desen / sembol / not (opsiyonel)">
+            </div>
+            <button class="send-btn" onclick="sendCustomRequest()">İsteği WhatsApp’a Gönder</button>
+            <div class="form-note">Veriler tarayıcıda saklanmaz; doğrudan WhatsApp’ına iletilir.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="links">
+            <a href="https://www.trendyol.com/magaza/premium-silver-m-1279012?sst=0&sk=1" class="btn trendyol" target="_blank" rel="noopener noreferrer">
+                Trendyol Mağazamız
+            </a>
+            <a href="https://wa.me/905523906410" class="btn whatsapp" target="_blank" rel="noopener noreferrer">
+                WhatsApp İletişim (0552 390 64 10)
+            </a>
+        </div>
+
+        <div class="footer">Premium Silver &bull; Kişiye Özel Tasarım</div>
+    </div>
+
+    <script>
+        const WA_NUMBER = "905523906410";
+        const messages = [
+            "Bazı harfler sadece cümle kurmaz; boyunda durduğunda nefes gibi eşlik eder.",
+            "Gümüş kararmaz aslında; sadece dokunulmadığı günlerin gölgesini toplar.",
+            "Kendi adını taşımak kibir değil; kimseye benzemeden kalabilmenin en sade halidir.",
+            "En sahici izler, gösteriş için değil; birinin adını kalpte tutmak için taşınır.",
+            "Kimi cümleler geçer gider, kimi ise bir boyun çizgisinde ömürlük durur.",
+            "Mesafe takvimle ölçülmez; bazen tek bir sembol bütün uzaklığı kısaltır.",
+            "Sahiplenmek gürültü istemez; ince bir çizgi, bir tarih ve sessiz bir sadakat yeter.",
+            "Geceye bakınca değil, kendi gölgende bile eksiksiz durabildiğin gün tamamlanırsın.",
+            "Her sembol bir dua gibidir; yüksek sesle değil, sadakatle taşınır.",
+            "Gösteriş çabuk eskir; asıl değer, yıllar sonra bile aynı ağırlıkta kalan şeydedir.",
+            "Gümüşün asıl marifeti parlamak değil; dokunduğun anları unutturmamaktır.",
+            "İsimler unutulabilir ama birinin sende bıraktığı sükûnet kalır.",
+            "Sessizlik bazen boşluk değildir; söylenmemiş bir cümlenin ağırlığıdır.",
+            "En ince çizgiler en uzun ömürlü olanlardır; kırılmaz, esner.",
+            "Ayın bile yarısı gölgededir; yine de geceye eksiksiz görünür.",
+            "Tarihler eskir; o tarihte atan kalbin ritmi eskimeden kalır.",
+            "Bir ismin ağırlığı, onu kimin fısıldadığıyla ölçülür.",
+            "Gümüş soğuk görünür; tenine değdiğinde kendi sıcaklığını bulur.",
+            "Bazı hatıralar bir kutuda değil, bir nefesin sıcaklığında saklanır.",
+            "En derin izler, en hafif dokunuşların bıraktıklarıdır.",
+            "Sözün bittiği yerde, bir bakış ya da bir iz kalır.",
+            "Derinlik, yüksek sesle kanıtlanmaz; varlığıyla hissedilir.",
+            "Bir şeyi gerçekten sevmek, onu herkesin gözüne sokmadan korumaktır.",
+            "Zaman, en iyi heykeltıraştır; fazlayı yontar, özü bırakır."
+        ];
+
+        const HOLD_DURATION = 2500;
+        const RING_CIRCUMFERENCE = 219.91;
+
+        const envelope = document.getElementById("envelope");
+        const sealProgress = document.getElementById("sealProgress");
+        const envelopeHint = document.getElementById("envelopeHint");
+
+        let currentQuote = "";
+        let lastIndex = -1;
+        let isHolding = false;
+        let isOpened = false;
+        let holdStart = 0;
+        let rafId = null;
+        let currentProgress = 0;
+
+        function getRandomMessage() {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * messages.length);
+            } while (idx === lastIndex && messages.length > 1);
+            lastIndex = idx;
+            return messages[idx];
+        }
+
+        function playOpeningTone() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                [523.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    const t = ctx.currentTime + i * 0.09;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.0001, t);
+                    gain.gain.exponentialRampToValueAtTime(0.045, t + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 1.2);
+                });
+            } catch (_) {}
+        }
+
+        function setRingProgress(ratio) {
+            const clamped = Math.max(0, Math.min(1, ratio));
+            currentProgress = clamped;
+            sealProgress.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
+        }
+
+        function openEnvelope() {
+            if (isOpened) return;
+            isOpened = true;
+            isHolding = false;
+            cancelAnimationFrame(rafId);
+            envelope.classList.remove("holding");
+            setRingProgress(1);
+            playOpeningTone();
+            if (navigator.vibrate) {
+                try { navigator.vibrate([20, 40, 25]); } catch (_) {}
+            }
+
+            setTimeout(() => {
+                document.getElementById("envelopeBox").style.display = "none";
+                currentQuote = getRandomMessage();
+                document.getElementById("messageText").textContent = currentQuote;
+                document.getElementById("messageCard").style.display = "block";
+                document.getElementById("customBox").style.display = "block";
+            }, 180);
+        }
+
+        function updateHold(now) {
+            if (!isHolding || isOpened) return;
+            const elapsed = now - holdStart;
+            const progress = elapsed / HOLD_DURATION;
+            setRingProgress(progress);
+
+            const remaining = Math.max(0.1, ((HOLD_DURATION - elapsed) / 1000)).toFixed(1);
+            envelopeHint.textContent = `Mühür çözülüyor... ${remaining} sn`;
+
+            if (progress >= 1) {
+                openEnvelope();
+                return;
+            }
+            rafId = requestAnimationFrame(updateHold);
+        }
+
+        function startHold(e) {
+            if (isOpened) return;
+            if (e && e.cancelable) e.preventDefault();
+            isHolding = true;
+            holdStart = performance.now() - (currentProgress * HOLD_DURATION);
+            envelope.classList.add("holding");
+            if (navigator.vibrate) {
+                try { navigator.vibrate(12); } catch (_) {}
+            }
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(updateHold);
+        }
+
+        function releaseHold() {
+            if (!isHolding || isOpened) return;
+            isHolding = false;
+            cancelAnimationFrame(rafId);
+            envelope.classList.remove("holding");
+            envelopeHint.textContent = "Yarım kaldı — 2,5 saniye basılı tut";
+
+            const decayStart = performance.now();
+            const startRatio = currentProgress;
+            function decay(now) {
+                if (isHolding || isOpened) return;
+                const t = Math.min(1, (now - decayStart) / 350);
+                setRingProgress(startRatio * (1 - t));
+                if (t < 1) {
+                    rafId = requestAnimationFrame(decay);
+                } else {
+                    envelopeHint.textContent = "Mührü kırmak için 2,5 saniye basılı tut";
+                }
+            }
+            rafId = requestAnimationFrame(decay);
+        }
+
+        envelope.addEventListener("pointerdown", startHold);
+        window.addEventListener("pointerup", releaseHold);
+        window.addEventListener("pointercancel", releaseHold);
+        envelope.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        function newMessage() {
+            const card = document.getElementById("messageCard");
+            card.style.animation = "none";
+            card.offsetHeight;
+            card.style.animation = "reveal 0.5s ease forwards";
+            currentQuote = getRandomMessage();
+            document.getElementById("messageText").textContent = currentQuote;
+        }
+
+        function sendCustomRequest() {
+            const buyer = document.getElementById("buyerName").value.trim() || "Belirtilmedi";
+            const necklace = document.getElementById("necklaceName").value.trim() || "İsim sorulacak";
+            const color = document.getElementById("colorFinish").value;
+            const chain = document.getElementById("chainLength").value;
+            const note = document.getElementById("motifNote").value.trim() || "Yok";
+
+            const text = [
+                "Merhaba Premium Silver, kartvizitteki zarfı açtım:",
+                `• Müşteri: ${buyer}`,
+                `• İsimli Kolye: ${necklace}`,
+                `• Renk: ${color}`,
+                `• Zincir: ${chain}`,
+                `• Not / Motif: ${note}`,
+                `• Çıkan Satır: "${currentQuote}"`
+            ].join("\n");
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        }
+    </script>
+</body>
+</html>
