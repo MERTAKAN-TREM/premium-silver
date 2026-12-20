@@ -68,7 +68,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
         .envelope {
             position: relative;
@@ -145,6 +145,10 @@
             font-size: 20px;
             color: #f3f4f6;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .envelope.holding .seal {
+            box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
         }
         .envelope-hint {
             margin-top: 14px;
@@ -165,34 +169,40 @@
             background: linear-gradient(160deg, #232832 0%, #1a1e26 100%);
             border: 1px solid #4b5563;
             border-radius: 16px;
-            padding: 24px 18px;
+            padding: 26px 20px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
             animation: reveal 0.6s ease forwards;
         }
         @keyframes reveal {
-            from { opacity: 0; transform: translateY(18px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
         .quote-icon {
             font-family: Georgia, serif;
-            font-size: 30px;
+            font-size: 32px;
             color: #9ca3af;
             line-height: 1;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .message-text {
             font-family: Georgia, "Times New Roman", serif;
-            font-size: 17.5px;
+            font-size: 18px;
             line-height: 1.62;
             color: #f9fafb;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .message-sub {
             font-size: 11px;
             color: #9ca3af;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .retry-btn {
             background: transparent;
@@ -209,75 +219,11 @@
             color: #f9fafb;
         }
 
-        /* İsimli Kolye Talep Formu */
-        .custom-box {
-            display: none;
-            text-align: left;
-            background: #13161c;
-            border: 1px solid #2e3440;
-            border-radius: 16px;
-            padding: 16px 14px;
-            margin-bottom: 18px;
-            animation: reveal 0.45s ease forwards;
-        }
-        .custom-title {
-            font-family: Georgia, serif;
-            font-size: 16px;
-            color: #f9fafb;
-            margin-bottom: 4px;
-        }
-        .custom-desc {
-            font-size: 12px;
-            color: #9ca3af;
-            margin-bottom: 12px;
-            line-height: 1.45;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        .field {
-            margin-bottom: 8px;
-        }
-        .field input, .field select {
-            width: 100%;
-            padding: 10px 11px;
-            border-radius: 10px;
-            border: 1px solid #323846;
-            background: #1b1f27;
-            color: #f3f4f6;
-            font-size: 13px;
-            outline: none;
-        }
-        .field input:focus, .field select:focus {
-            border-color: #9ca3af;
-        }
-        .send-btn {
-            width: 100%;
-            padding: 12px 14px;
-            border: none;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #f3f4f6 0%, #b8c0cc 100%);
-            color: #101216;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 2px;
-        }
-        .form-note {
-            font-size: 11px;
-            color: #6b7280;
-            margin-top: 8px;
-            text-align: center;
-        }
-
         /* Alt Linkler */
         .divider {
             height: 1px;
             background: #2e3440;
-            margin: 20px 0 18px;
+            margin: 24px 0 20px;
         }
         .links {
             display: flex;
@@ -322,8 +268,9 @@
         <p class="tagline">Seni Yansıtan Parıltı</p>
 
         <div class="envelope-area">
+            <!-- Kapalı Gümüş Zarf -->
             <div id="envelopeBox">
-                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mührü açmak için 2,5 saniye basılı tut">
+                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mührü açmak için 1,7 saniye basılı tut">
                     <div class="seal-wrap">
                         <svg class="seal-ring" viewBox="0 0 80 80">
                             <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(24, 27, 33, 0.28)" stroke-width="3"></circle>
@@ -333,50 +280,16 @@
                         <div class="seal">✦</div>
                     </div>
                 </div>
-                <p class="envelope-hint" id="envelopeHint">Mührü kırmak için 2,5 saniye basılı tut</p>
+                <p class="envelope-hint" id="envelopeHint">Mührü kırmak için 1,7 saniye basılı tut</p>
             </div>
 
+            <!-- Açılan Mesaj Kartı -->
             <div class="message-card" id="messageCard">
                 <div class="quote-icon">“</div>
                 <p class="message-text" id="messageText"></p>
-                <div class="message-sub">Premium Silver</div>
+                <div class="message-sub" id="messageMeta">Premium Silver &bull; Arşiv Satırı</div>
                 <button class="retry-btn" onclick="newMessage()">Başka bir satır aç ↻</button>
             </div>
-        </div>
-
-        <div class="custom-box" id="customBox">
-            <div class="custom-title">Bu İzi İsimli Kolyeye Taşı</div>
-            <p class="custom-desc">Kimin ne istediğini net bilmem için detayları bırak; hazır mesajla WhatsApp’a düşsün.</p>
-            <div class="grid-2">
-                <div class="field">
-                    <input id="buyerName" type="text" maxlength="30" placeholder="Adın / Soyadın">
-                </div>
-                <div class="field">
-                    <input id="necklaceName" type="text" maxlength="24" placeholder="Kolyedeki isim">
-                </div>
-            </div>
-            <div class="grid-2">
-                <div class="field">
-                    <select id="colorFinish">
-                        <option value="925 Gümüş">925 Gümüş</option>
-                        <option value="Altın Kaplama">Altın Kaplama</option>
-                        <option value="Rose Kaplama">Rose Kaplama</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <select id="chainLength">
-                        <option value="45 cm">45 cm Zincir</option>
-                        <option value="50 cm">50 cm Zincir</option>
-                        <option value="55 cm">55 cm Zincir</option>
-                        <option value="60 cm">60 cm Zincir</option>
-                    </select>
-                </div>
-            </div>
-            <div class="field">
-                <input id="motifNote" type="text" maxlength="60" placeholder="Desen / sembol / not (opsiyonel)">
-            </div>
-            <button class="send-btn" onclick="sendCustomRequest()">İsteği WhatsApp’a Gönder</button>
-            <div class="form-note">Veriler tarayıcıda saklanmaz; doğrudan WhatsApp’ına iletilir.</div>
         </div>
 
         <div class="divider"></div>
@@ -394,43 +307,126 @@
     </div>
 
     <script>
-        const WA_NUMBER = "905523906410";
         const messages = [
-            "Bazı harfler sadece cümle kurmaz; boyunda durduğunda nefes gibi eşlik eder.",
-            "Gümüş kararmaz aslında; sadece dokunulmadığı günlerin gölgesini toplar.",
+            "Gümüş kararmaz; yalnızca dokunulmadığı günlerin gölgesini toplar.",
+            "Bazı harfler cümle kurmaz; boyunda durduğunda nefes gibi eşlik eder.",
             "Kendi adını taşımak kibir değil; kimseye benzemeden kalabilmenin en sade halidir.",
-            "En sahici izler, gösteriş için değil; birinin adını kalpte tutmak için taşınır.",
-            "Kimi cümleler geçer gider, kimi ise bir boyun çizgisinde ömürlük durur.",
-            "Mesafe takvimle ölçülmez; bazen tek bir sembol bütün uzaklığı kısaltır.",
-            "Sahiplenmek gürültü istemez; ince bir çizgi, bir tarih ve sessiz bir sadakat yeter.",
-            "Geceye bakınca değil, kendi gölgende bile eksiksiz durabildiğin gün tamamlanırsın.",
-            "Her sembol bir dua gibidir; yüksek sesle değil, sadakatle taşınır.",
-            "Gösteriş çabuk eskir; asıl değer, yıllar sonra bile aynı ağırlıkta kalan şeydedir.",
-            "Gümüşün asıl marifeti parlamak değil; dokunduğun anları unutturmamaktır.",
-            "İsimler unutulabilir ama birinin sende bıraktığı sükûnet kalır.",
-            "Sessizlik bazen boşluk değildir; söylenmemiş bir cümlenin ağırlığıdır.",
-            "En ince çizgiler en uzun ömürlü olanlardır; kırılmaz, esner.",
-            "Ayın bile yarısı gölgededir; yine de geceye eksiksiz görünür.",
-            "Tarihler eskir; o tarihte atan kalbin ritmi eskimeden kalır.",
-            "Bir ismin ağırlığı, onu kimin fısıldadığıyla ölçülür.",
+            "En sahici izler gösteriş için değil, bir adı kalpte tutmak için taşınır.",
+            "Kimi cümleler geçer gider; kimi bir boyun çizgisinde ömürlük durur.",
             "Gümüş soğuk görünür; tenine değdiğinde kendi sıcaklığını bulur.",
-            "Bazı hatıralar bir kutuda değil, bir nefesin sıcaklığında saklanır.",
+            "Mesafe takvimle ölçülmez; ince bir zincir bazen bütün uzaklığı kısaltır.",
+            "Her sembol sessiz bir duadır; yüksek sesle değil, sadakatle taşınır.",
+            "Gösteriş çabuk eskir; asıl değer yıllar sonra aynı ağırlıkta kalan şeydedir.",
+            "Gümüşün marifeti parlamak değil, dokunduğu anı unutturmamaktır.",
+            "İnce bir kesim, aceleden değil; o isme duyulan saygıdan doğar.",
+            "Kilitli bir kutuda duran her parça, takıldığı ilk gün yeniden uyanır.",
+            "Bir ismin ağırlığı, onu kimin fısıldadığıyla ölçülür.",
+            "Bazı hatıralar takvimde değil, köprücük kemiğinin hemen altında saklanır.",
+            "Gerçek zarafet bilekte şıngırdamaz; teninle aynı ritimde nefes alır.",
+            "Ayın yarısı gölgededir; yine de geceye eksiksiz görünür.",
+            "Sadelik, eksiklik değil; fazlalıklardan vazgeçebilmiş bir duruştur.",
+            "Tarihler eskir; o tarihte atan kalbin izi aynı yerde kalır.",
+            "Bir harf bazen bütün bir hikâyenin mührüdür.",
+            "Kendi ışığını saklayan, başkasının ateşine muhtaç olmaz.",
+            "Zaman, en iyi heykeltıraştır; fazlayı yontar, özü bırakır.",
+            "Bazı vedalar kapı kapanınca değil, cümle yarım kalınca başlar.",
             "En derin izler, en hafif dokunuşların bıraktıklarıdır.",
-            "Sözün bittiği yerde, bir bakış ya da bir iz kalır.",
-            "Derinlik, yüksek sesle kanıtlanmaz; varlığıyla hissedilir.",
-            "Bir şeyi gerçekten sevmek, onu herkesin gözüne sokmadan korumaktır.",
-            "Zaman, en iyi heykeltıraştır; fazlayı yontar, özü bırakır."
+            "Sözün bittiği yerde, bir bakış ya da gümüş bir çizgi kalır.",
+            "İnsan en çok kendini unuttuğu yerde değil, kendi kaldığı yerde ağırlaşır.",
+            "Sahiplenmek gürültü istemez; ince bir çizgi ve sessiz bir sadakat yeter.",
+            "Geceye bakınca değil, kendi gölgende eksiksiz durabildiğin gün tamamlanırsın.",
+            "Bir şeyi sevmek, onu herkesin gözüne sokmadan korumaktır.",
+            "Duyguların en olgun hali, kırgınlığı öfkeye çevirmemektir.",
+            "En uzun yolculuklar, yerinden kıpırdamadan yapılanlardır.",
+            "Kırılganlık zayıflık değil; hâlâ hissedebilmenin kanıtıdır.",
+            "Aynaya bakınca tanıdığın yüz, yılların en dürüst mektubudur.",
+            "Bir şeyin kıymeti, vazgeçemediğin anda anlaşılır.",
+            "Sükûnet, yenilgi değil; fırtınadan çıkmış bir dengedir.",
+            "Derinlik yüksek sesle kanıtlanmaz; varlığıyla hissedilir.",
+            "Zamanın en adil hükmü, samimiyeti ayakta tutmasıdır.",
+            "Bazı şeyler yüksek sesle söylenmez; ten hatırlar, zaman saklar.",
+            "İsimler unutulabilir ama birinin sende bıraktığı sükûnet kalır.",
+            "En ince çizgiler en uzun ömürlü olanlardır; kırılmaz, esner.",
+            "Gece uzadıkça cümleler kısalır; sabaha tek bir satır kalır.",
+            "Karanlıktan korkmayanlar, kendi parıltısını da erken tanır.",
+            "Yüzdeki çizgiler yaşın değil, taşınan hikâyelerin haritasıdır.",
+            "Bir anın ömrü saniyelerdir; yankısı yıllar sürer.",
+            "Hafızanın en inatçı mürekkebi, eksikliktir.",
+            "Rüzgârın yönünü değiştiremezsin ama duruşunu değiştirebilirsin.",
+            "Bazı bekleyişler umut değil, bir tür edeptir.",
+            "Kendine sadık kalmak, çoğu zaman kalabalığa yabancı olmaktır.",
+            "Kırılan her şey yapışmaz; ama bazıları başka bir biçimde parlar.",
+            "Sessizlik boşluk değildir; söylenmemiş bir cümlenin ağırlığıdır.",
+            "Işığın kıymeti, gölgeyi tanıyan gözde belli olur.",
+            "Bazı insanlar bir mevsim değil, bir iklim gibi kalır.",
+            "Kendi gölgesinden kaçmayan, hiçbir karanlıkta kaybolmaz.",
+            "En zarif sadakat, kimse bakmıyorken bile aynı kalmaktır.",
+            "Her başlangıç, eski bir sonun ince kabuğudur.",
+            "Kalbin en doğru pusulası, incinmiş ama yumuşak kalan yanıdır.",
+            "Bir günün ağırlığı, o gün kiminle sustuğuna bağlıdır.",
+            "Gölge olmadan derinlik olmaz; karanlık olmadan parıltı.",
+            "Kendi ritmini bulan, kimsenin temposuna yenilmez.",
+            "Bir hatırayı canlı tutan, onu süslemek değil, dürüstçe anmaktır.",
+            "Hakikat çoğu zaman fısıltıdadır; gürültü onu bastırır.",
+            "En sağlam bağlar, görünmeyen iplerle örülür.",
+            "Kendi sınırını bilen, kimsenin gölgesine sığınmaz.",
+            "Hatırlamak geçmişi geri getirmek değil; ona selam vermektir.",
+            "Zarif bir duruş, en sert rüzgârda bile eğilmez.",
+            "Birinin adını taşımak, bazen kendi adını unutmaktır.",
+            "Geceye düşen her damla, sabahın aynasında başka görünür.",
+            "Kapanmayan her defter, yazılmamış bir sayfa daha saklar.",
+            "Yalnızlık kimsesizlik değil; kendi sesine tahammül edebilmektir.",
+            "Zaman acıyı unutturmaz; ona oturacak bir yer açar.",
+            "Her veda, yeni bir mesafenin ilk harfidir.",
+            "Duyguların en yalını, açıklanmaya ihtiyaç duymayanıdır.",
+            "Eksik sandığın yer, aslında en çok sen olan yerdir.",
+            "Bir şehrin ışığı sokaklarda değil, özlediği insanda yanar.",
+            "Unutulmak korkusu, ancak gerçekten sevmiş olanlara düşer.",
+            "Geceye sığınan her soru, sabahın ilk ışığında başka şekle girer.",
+            "Ağırbaşlılık soğukluk değil; kendi değerini gürültüsüz bilmektir.",
+            "Ne kadar uzağa gidersen git, ilk yaralandığın cümle yanında gelir.",
+            "Gözler yalan söylemeyi geç öğrenir; kalp hiç öğrenmez.",
+            "Zaman acele edenlerin elinden kayar; bekleyenlerin içine yerleşir.",
+            "Sözcükler çoğaldıkça mana incelir; azaldıkça kemikleşir.",
+            "Bir sabah uyanıp artık sızlamadığını fark etmek, sessiz bir zaferdir.",
+            "İnsanın en derin yarası, yanlış anlaşılmaktır.",
+            "İnsanı büyüten cevaplar değil, sabırla taşıdığı sorulardır.",
+            "Bazı isimler dudakta değil, nefesin en dibinde durur.",
+            "Her hikâyenin bir eşiği vardır; sen o eşiği çoktan geçtin.",
+            "İnsanın en büyük zenginliği, içindeki bozulmayan çekirdektir.",
+            "Bir şeyi gerçekten hatırlamak, ona ağırlık vermektir.",
+            "Lazerin kestiği yerde metal susar; anlam konuşmaya başlar.",
+            "Kutu açıldığında biten şey paket değil, bekleyiştir.",
+            "Bazı takılar süs değil; bir dönemin sessiz imzasıdır.",
+            "Gümüşün vakti, ilk gün değil; onuncu yıldır.",
+            "Kendi mührünü taşıyan, kimsenin onayına sığınmaz.",
+            "Yalın bir çizgi, kalabalık bir sözden daha uzun yaşar.",
+            "İnsanın boynunda taşıdığı en ağır şey, unutamadığı isimdir.",
+            "Parlamak için gürültüye değil, doğru ışığa ihtiyaç vardır.",
+            "Her hatıra bir şekil alır; bazıları gümüşte kalır.",
+            "Sükûnet, geç kalmış bir cevap değil; olgun bir tercihtir.",
+            "Bir cümle yetmezse, o cümlenin ardındaki bekleyiş anlatır.",
+            "Zaman geçer; geriye yalnızca incelmiş bir iz kalır.",
+            "Kişiye özel olan şey pahalı değil, tekrarsız olandır.",
+            "Tenle buluşan her çizgi, zamanla kendi hikâyesini yazar.",
+            "Bazen en büyük lüks, kimseye bir şey kanıtlamamaktır.",
+            "Gece kendi mührünü vurur; sabah onu seninle tamamlar.",
+            "Eksiksiz görünmek değil, eksikliğinle barışık durmaktır asıl güç.",
+            "Bir bağın gerçekliği, mesafe uzadığında belli olur.",
+            "Gümüşün sükûneti, acele eden her şeyi yavaşlatır.",
+            "Bazı anlar kelimelere sığmaz; yalnızca taşınır.",
+            "Senin ışığın, başkasının gölgesine düşmeden de yeter."
         ];
 
-        const HOLD_DURATION = 2500;
+        const HOLD_DURATION = 1700;
         const RING_CIRCUMFERENCE = 219.91;
+        const RECENT_LIMIT = Math.min(35, Math.floor(messages.length / 2));
 
         const envelope = document.getElementById("envelope");
         const sealProgress = document.getElementById("sealProgress");
         const envelopeHint = document.getElementById("envelopeHint");
 
-        let currentQuote = "";
-        let lastIndex = -1;
+        const recentIndices = [];
         let isHolding = false;
         let isOpened = false;
         let holdStart = 0;
@@ -438,11 +434,16 @@
         let currentProgress = 0;
 
         function getRandomMessage() {
-            let idx;
-            do {
-                idx = Math.floor(Math.random() * messages.length);
-            } while (idx === lastIndex && messages.length > 1);
-            lastIndex = idx;
+            let idx = Math.floor(Math.random() * messages.length);
+            let guard = 0;
+            while (recentIndices.includes(idx) && guard < 120) {
+                idx = (idx + 1) % messages.length;
+                guard++;
+            }
+            recentIndices.push(idx);
+            if (recentIndices.length > RECENT_LIMIT) {
+                recentIndices.shift();
+            }
             return messages[idx];
         }
 
@@ -451,7 +452,8 @@
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return;
                 const ctx = new AudioCtx();
-                [523.25, 783.99, 1046.5].forEach((freq, i) => {
+                const notes = [523.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = "sine";
@@ -474,6 +476,11 @@
             sealProgress.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
         }
 
+        function renderMessage() {
+            document.getElementById("messageText").textContent = getRandomMessage();
+            document.getElementById("messageMeta").textContent = "Premium Silver • Arşiv Satırı";
+        }
+
         function openEnvelope() {
             if (isOpened) return;
             isOpened = true;
@@ -488,10 +495,9 @@
 
             setTimeout(() => {
                 document.getElementById("envelopeBox").style.display = "none";
-                currentQuote = getRandomMessage();
-                document.getElementById("messageText").textContent = currentQuote;
-                document.getElementById("messageCard").style.display = "block";
-                document.getElementById("customBox").style.display = "block";
+                const card = document.getElementById("messageCard");
+                renderMessage();
+                card.style.display = "block";
             }, 180);
         }
 
@@ -515,7 +521,8 @@
             if (isOpened) return;
             if (e && e.cancelable) e.preventDefault();
             isHolding = true;
-            holdStart = performance.now() - (currentProgress * HOLD_DURATION);
+            const alreadyHeldMs = currentProgress * HOLD_DURATION;
+            holdStart = performance.now() - alreadyHeldMs;
             envelope.classList.add("holding");
             if (navigator.vibrate) {
                 try { navigator.vibrate(12); } catch (_) {}
@@ -529,7 +536,7 @@
             isHolding = false;
             cancelAnimationFrame(rafId);
             envelope.classList.remove("holding");
-            envelopeHint.textContent = "Yarım kaldı — 2,5 saniye basılı tut";
+            envelopeHint.textContent = "Yarım kaldı — 1,7 saniye basılı tut";
 
             const decayStart = performance.now();
             const startRatio = currentProgress;
@@ -540,7 +547,7 @@
                 if (t < 1) {
                     rafId = requestAnimationFrame(decay);
                 } else {
-                    envelopeHint.textContent = "Mührü kırmak için 2,5 saniye basılı tut";
+                    envelopeHint.textContent = "Mührü kırmak için 1,7 saniye basılı tut";
                 }
             }
             rafId = requestAnimationFrame(decay);
@@ -561,28 +568,7 @@
             card.style.animation = "none";
             card.offsetHeight;
             card.style.animation = "reveal 0.5s ease forwards";
-            currentQuote = getRandomMessage();
-            document.getElementById("messageText").textContent = currentQuote;
-        }
-
-        function sendCustomRequest() {
-            const buyer = document.getElementById("buyerName").value.trim() || "Belirtilmedi";
-            const necklace = document.getElementById("necklaceName").value.trim() || "İsim sorulacak";
-            const color = document.getElementById("colorFinish").value;
-            const chain = document.getElementById("chainLength").value;
-            const note = document.getElementById("motifNote").value.trim() || "Yok";
-
-            const text = [
-                "Merhaba Premium Silver, kartvizitteki zarfı açtım:",
-                `• Müşteri: ${buyer}`,
-                `• İsimli Kolye: ${necklace}`,
-                `• Renk: ${color}`,
-                `• Zincir: ${chain}`,
-                `• Not / Motif: ${note}`,
-                `• Çıkan Satır: "${currentQuote}"`
-            ].join("\n");
-
-            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+            renderMessage();
         }
     </script>
 </body>
